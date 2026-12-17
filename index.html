@@ -3,18 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Eduvoys India — Online Education &amp; Career Guidance</title>
+  <title>Eduvoys India — Online Education & Career Guidance</title>
   <meta name="description" content="Eduvoys India connects students and working professionals with recognized online UG, PG, and Study Abroad programmes from top Indian and global universities." />
   <link rel="stylesheet" href="styles.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Navbar -->
+  <div class="announce-bar" id="announceBar">
+    <div class="container announce-inner">
+      <span class="announce-pill">New</span>
+      <p>Admissions open for 2026 sessions · Free 1-on-1 counselling · Zero advisory fee</p>
+      <a href="#contact" class="announce-cta">Book a slot →</a>
+      <button type="button" class="announce-close" id="announceClose" aria-label="Dismiss">×</button>
+    </div>
+  </div>
+
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
       <a href="#" class="logo" aria-label="Eduvoys India home">
@@ -23,12 +31,13 @@
       </a>
 
       <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-        <a href="#universities">Focus Universities</a>
-        <a href="#about">About</a>
+        <a href="#universities">Universities</a>
         <a href="#programs">Programs</a>
+        <a href="#why">Why Us</a>
         <a href="#process">How It Works</a>
+        <a href="#stories">Stories</a>
         <a href="#faq">FAQs</a>
-        <a href="#contact" class="btn btn-primary btn-sm">Free Counselling</a>
+        <a href="#contact" class="btn btn-primary btn-sm nav-cta">Free Counselling</a>
       </nav>
 
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu" aria-controls="navLinks" aria-expanded="false">
@@ -38,62 +47,111 @@
   </header>
 
   <main id="main">
-    <!-- Hero Section -->
     <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div class="hero-content reveal">
-          <p class="eyebrow">Eduvoys India · Higher Education Advisory</p>
+          <div class="hero-badge">
+            <span class="live-dot"></span>
+            Trusted by 2,400+ learners across India
+          </div>
           <h1>Find the degree that <span>actually moves</span> your career forward.</h1>
           <p class="hero-lead">
-            We help students and working professionals compare online UG, PG, and Study Abroad
-            programmes with honest fee clarity, verified university details, and zero-pressure counselling.
+            Compare online UG, PG, and Study Abroad programmes with honest fee clarity,
+            verified university details, and zero-pressure counselling from specialists who
+            understand working professionals and fresh graduates.
           </p>
           <div class="hero-actions">
-            <a href="#contact" class="btn btn-accent">Book Free Counselling</a>
-            <a href="#universities" class="btn btn-ghost">Explore Focus Universities</a>
+            <a href="#contact" class="btn btn-accent btn-lg">Book Free Counselling</a>
+            <a href="#universities" class="btn btn-ghost btn-lg">Explore Universities</a>
+          </div>
+          <div class="hero-proof">
+            <div class="proof-item">
+              <strong>₹0</strong>
+              <span>Advisory fee</span>
+            </div>
+            <div class="proof-divider"></div>
+            <div class="proof-item">
+              <strong>3</strong>
+              <span>Focus institutions</span>
+            </div>
+            <div class="proof-divider"></div>
+            <div class="proof-item">
+              <strong>48h</strong>
+              <span>Avg. response time</span>
+            </div>
           </div>
         </div>
 
         <div class="hero-visual reveal" style="--delay: 120ms">
-          <div class="metric-card metric-primary">
-            <span class="metric-label">Primary Focus</span>
-            <strong>3 Core Institutions</strong>
-            <p>Amity University Online, Dr. D. Y. Patil Vidyapeeth (Pune), and London School of Management &amp; Technology.</p>
-          </div>
-          <div class="hero-mini-row">
-            <div class="metric-card">
-              <strong>UG · PG · Global</strong>
-              <span>BBA, BCA, MBA, MCA, DBA</span>
+          <div class="hero-card hero-card-main">
+            <div class="hero-card-top">
+              <span class="hero-card-label">Primary Focus</span>
+              <span class="hero-card-status">Open for 2026</span>
             </div>
-            <div class="metric-card">
-              <strong>₹0 Advisory Fee</strong>
-              <span>Transparent guidance</span>
+            <h3>3 Core Institutions</h3>
+            <p>Amity University Online · Dr. D. Y. Patil Vidyapeeth (Pune) · London School of Management &amp; Technology</p>
+            <div class="hero-card-tags">
+              <span>UG</span><span>PG</span><span>DBA</span><span>Global</span>
+            </div>
+          </div>
+          <div class="hero-card-row">
+            <div class="hero-card">
+              <div class="hero-card-icon">🎓</div>
+              <strong>BBA · BCA · MBA · MCA</strong>
+              <span>Popular degree tracks</span>
+            </div>
+            <div class="hero-card">
+              <div class="hero-card-icon">💬</div>
+              <strong>1-on-1 Guidance</strong>
+              <span>Career &amp; course mapping</span>
+            </div>
+          </div>
+          <div class="hero-float-note">
+            <span class="float-avatar">A</span>
+            <div>
+              <strong>Amity counselling slot</strong>
+              <small>Next available · Tomorrow 11:00 AM</small>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Bottom Strip inside Hero -->
       <div class="container hero-strip reveal" style="--delay: 200ms">
-        <span>Unbiased fee &amp; EMI clarity</span>
-        <span>·</span>
-        <span>1-on-1 career &amp; course mapping</span>
-        <span>·</span>
-        <span>Application to LMS onboarding support</span>
-        <span>·</span>
-        <span>Pan-India student assistance</span>
+        <div class="strip-item"><span class="strip-icon">✓</span> Unbiased fee &amp; EMI clarity</div>
+        <div class="strip-item"><span class="strip-icon">✓</span> Application to LMS onboarding</div>
+        <div class="strip-item"><span class="strip-icon">✓</span> Pan-India student assistance</div>
+        <div class="strip-item"><span class="strip-icon">✓</span> Dedicated advisor, not a call centre</div>
       </div>
     </section>
 
-    <!-- Focus Universities Interactive Stage -->
+    <section class="stats-bar">
+      <div class="container stats-grid">
+        <div class="stat-item reveal">
+          <strong data-count="2400">0</strong>
+          <span>Learners guided</span>
+        </div>
+        <div class="stat-item reveal" style="--delay: 60ms">
+          <strong data-count="3">0</strong>
+          <span>Focus universities</span>
+        </div>
+        <div class="stat-item reveal" style="--delay: 120ms">
+          <strong data-count="12">0</strong>
+          <span>Programme categories</span>
+        </div>
+        <div class="stat-item reveal" style="--delay: 180ms">
+          <strong data-count="98">0</strong>
+          <span>% would recommend</span>
+        </div>
+      </div>
+    </section>
+
     <section id="universities" class="section">
       <div class="container">
         <div class="section-head reveal">
           <span class="section-tag">Key Focus Universities</span>
-          <h2>Three institutions we focus on most</h2>
-          <p>
-            Select an institution to view its focus areas, learner fit, and direct admission guidance details.
-          </p>
+          <h2>Three institutions we specialise in</h2>
+          <p>Select an institution to view focus areas, learner fit, and direct admission guidance.</p>
         </div>
 
         <div class="uni-stage reveal" style="--delay: 100ms">
@@ -105,15 +163,13 @@
                 <small>Noida · India Online</small>
               </span>
             </button>
-
             <button type="button" class="uni-tab" role="tab" aria-selected="false" data-uni="dpu">
               <span class="tab-num">02</span>
               <span class="tab-copy">
-                <strong>Dr. D. Y. Patil Vidyapeeth, Pune</strong>
+                <strong>Dr. D. Y. Patil Vidyapeeth</strong>
                 <small>Pune · India Online</small>
               </span>
             </button>
-
             <button type="button" class="uni-tab" role="tab" aria-selected="false" data-uni="lsmt">
               <span class="tab-num">03</span>
               <span class="tab-copy">
@@ -133,7 +189,6 @@
               Known for wide specialisation variety, structured digital learning resources, and flexible
               formats suited for both fresh graduates after 12th and working professionals.
             </p>
-
             <div class="uni-highlights" id="uniHighlights">
               <div>
                 <span>Popular Tracks</span>
@@ -144,7 +199,6 @@
                 <strong>Diverse specialisations &amp; digital flexibility</strong>
               </div>
             </div>
-
             <div class="uni-panel-actions">
               <a href="#contact" class="btn btn-primary" id="uniEnquireBtn">Get Counselling for Amity</a>
               <a href="https://amityonline.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="uniOfficialLink">Official Website ↗</a>
@@ -154,45 +208,43 @@
       </div>
     </section>
 
-    <!-- Editorial About Section -->
     <section id="about" class="section bg-warm">
       <div class="container editorial-grid">
         <div class="editorial-left reveal">
           <span class="section-tag">About Eduvoys India</span>
           <h2>Why we built Eduvoys India</h2>
           <p>
-            Choosing an online degree shouldn't feel like decoding sales pitches. We give students and
+            Choosing an online degree shouldn’t feel like decoding sales pitches. We give students and
             professionals a calm, structured place to compare options and make confident decisions.
           </p>
+          <a href="#contact" class="btn btn-primary" style="margin-top: 28px;">Talk to an Advisor</a>
         </div>
-
         <div class="editorial-right reveal" style="--delay: 100ms">
           <div class="editorial-block">
-            <h3>What Eduvoys Does</h3>
-            <p>
-              We map your background, budget, and career goal to suitable UG, PG, and Study Abroad options,
-              explain fee and EMI structures clearly, and guide you through application steps.
-            </p>
+            <div class="ed-icon">01</div>
+            <div>
+              <h3>What Eduvoys Does</h3>
+              <p>We map your background, budget, and career goal to suitable UG, PG, and Study Abroad options, explain fee and EMI structures clearly, and guide you through application steps.</p>
+            </div>
           </div>
           <div class="editorial-block">
-            <h3>Who It Is For</h3>
-            <p>
-              <strong>12th-pass students</strong> building a degree foundation, <strong>working professionals</strong>
-              upskilling with an online MBA or MCA, and learners exploring <strong>DBA &amp; global pathways</strong>.
-            </p>
+            <div class="ed-icon">02</div>
+            <div>
+              <h3>Who It Is For</h3>
+              <p><strong>12th-pass students</strong> building a degree foundation, <strong>working professionals</strong> upskilling with an online MBA or MCA, and learners exploring <strong>DBA &amp; global pathways</strong>.</p>
+            </div>
           </div>
           <div class="editorial-block">
-            <h3>What Makes Us Different</h3>
-            <p>
-              Zero counselling charges, honest comparison across key options, and one dedicated point of
-              contact instead of repetitive call-centre follow-ups.
-            </p>
+            <div class="ed-icon">03</div>
+            <div>
+              <h3>What Makes Us Different</h3>
+              <p>Zero counselling charges, honest comparison across key options, and one dedicated point of contact instead of repetitive call-centre follow-ups.</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Interactive Programs Section -->
     <section id="programs" class="section">
       <div class="container">
         <div class="programs-top reveal">
@@ -201,7 +253,6 @@
             <h2>Explore by study stage</h2>
             <p>Switch between undergraduate, postgraduate, and global pathways.</p>
           </div>
-
           <div class="prog-switcher" role="tablist" aria-label="Study stages">
             <button type="button" class="prog-tab active" data-stage="ug">UG Courses</button>
             <button type="button" class="prog-tab" data-stage="pg">PG Courses</button>
@@ -215,7 +266,7 @@
             <h3 id="stageTitle">UG Courses</h3>
             <p id="stageDesc">
               Build foundational business, commerce, arts, or computing skills with flexible online
-              bachelor's programmes designed for modern careers.
+              bachelor’s programmes designed for modern careers.
             </p>
             <div class="chip-row" id="stageChips">
               <span>BBA</span>
@@ -237,48 +288,113 @@
       </div>
     </section>
 
-    <!-- How It Works -->
-    <section id="process" class="section bg-warm">
+    <section id="why" class="section bg-warm">
       <div class="container">
-        <div class="section-head reveal">
+        <div class="section-head center reveal">
+          <span class="section-tag">Why Eduvoys</span>
+          <h2>Guidance designed around real decisions</h2>
+          <p>Every feature exists to reduce confusion, not add another sales layer.</p>
+        </div>
+        <div class="features-grid">
+          <article class="feature-card reveal">
+            <div class="feature-icon">₹</div>
+            <h3>Transparent fees &amp; EMI</h3>
+            <p>Clear breakdowns of total cost, semester plans, and monthly EMI options before you commit.</p>
+          </article>
+          <article class="feature-card reveal" style="--delay: 80ms">
+            <div class="feature-icon">◎</div>
+            <h3>Unbiased comparison</h3>
+            <p>We shortlist based on your goals and budget—not on which university pays more commission.</p>
+          </article>
+          <article class="feature-card reveal" style="--delay: 160ms">
+            <div class="feature-icon">◎</div>
+            <h3>One dedicated advisor</h3>
+            <p>A single point of contact from first call to LMS login—no rotating call-centre agents.</p>
+          </article>
+          <article class="feature-card reveal" style="--delay: 240ms">
+            <div class="feature-icon">→</div>
+            <h3>End-to-end support</h3>
+            <p>From eligibility checks and document lists to application tracking and onboarding help.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="section">
+      <div class="container">
+        <div class="section-head center reveal">
           <span class="section-tag">How It Works</span>
           <h2>Four straightforward steps</h2>
         </div>
-
         <ol class="steps-list">
           <li class="step-item reveal">
             <span class="step-badge">01</span>
-            <div>
-              <h3>Share Your Goal</h3>
-              <p>Tell us your current qualification, preferred degree track, and budget range.</p>
-            </div>
+            <h3>Share Your Goal</h3>
+            <p>Tell us your current qualification, preferred degree track, and budget range.</p>
           </li>
           <li class="step-item reveal" style="--delay: 70ms">
             <span class="step-badge">02</span>
-            <div>
-              <h3>Compare Shortlisted Options</h3>
-              <p>Review clear differences in fees, EMI plans, duration, and focus areas.</p>
-            </div>
+            <h3>Compare Options</h3>
+            <p>Review clear differences in fees, EMI plans, duration, and focus areas.</p>
           </li>
           <li class="step-item reveal" style="--delay: 140ms">
             <span class="step-badge">03</span>
-            <div>
-              <h3>Complete Application</h3>
-              <p>Get help with form details, document checklists, and admission timelines.</p>
-            </div>
+            <h3>Complete Application</h3>
+            <p>Get help with form details, document checklists, and admission timelines.</p>
           </li>
           <li class="step-item reveal" style="--delay: 210ms">
             <span class="step-badge">04</span>
-            <div>
-              <h3>Begin Learning</h3>
-              <p>Stay supported through confirmation and initial student portal onboarding.</p>
-            </div>
+            <h3>Begin Learning</h3>
+            <p>Stay supported through confirmation and initial student portal onboarding.</p>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- FAQ Section -->
+    <section id="stories" class="section bg-warm">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="section-tag">Learner Stories</span>
+          <h2>What people say after counselling</h2>
+        </div>
+        <div class="stories-grid">
+          <article class="story-card reveal">
+            <div class="story-stars">★★★★★</div>
+            <p>“I was stuck between three MBA options. Eduvoys laid out fees, EMI, and specialisations side by side. I enrolled with clarity, not pressure.”</p>
+            <div class="story-author">
+              <span class="story-avatar">R</span>
+              <div>
+                <strong>Rahul M.</strong>
+                <small>Working professional · Online MBA</small>
+              </div>
+            </div>
+          </article>
+          <article class="story-card reveal" style="--delay: 80ms">
+            <div class="story-stars">★★★★★</div>
+            <p>“As a 12th-pass student I had no idea which online BBA made sense. The advisor explained recognition, workload, and career paths in plain language.”</p>
+            <div class="story-author">
+              <span class="story-avatar">S</span>
+              <div>
+                <strong>Sneha K.</strong>
+                <small>UG applicant · BBA track</small>
+              </div>
+            </div>
+          </article>
+          <article class="story-card reveal" style="--delay: 160ms">
+            <div class="story-stars">★★★★★</div>
+            <p>“Needed a flexible PG option while working full-time. They filtered programmes that fit my schedule and budget. Application support was smooth.”</p>
+            <div class="story-author">
+              <span class="story-avatar">A</span>
+              <div>
+                <strong>Ankit P.</strong>
+                <small>Working professional · MCA</small>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section id="faq" class="section">
       <div class="container faq-layout">
         <div class="section-head reveal">
@@ -287,9 +403,8 @@
           <p>Still unsure about eligibility, fees, or how counselling works? Reach out directly.</p>
           <a href="#contact" class="btn btn-outline faq-cta">Talk to an Advisor</a>
         </div>
-
         <div class="faq-list reveal" style="--delay: 100ms">
-          <details>
+          <details open>
             <summary>Is counselling with Eduvoys India free?</summary>
             <p>Yes. Our counselling and programme comparison guidance is completely free for students and working professionals. University tuition and official programme fees are paid directly to the institution.</p>
           </details>
@@ -305,44 +420,64 @@
             <summary>How do I verify university recognition and eligibility?</summary>
             <p>Always check official university disclosures and regulatory listings for the relevant academic session. Our team can help you review eligibility and key programme details before applying.</p>
           </details>
+          <details>
+            <summary>How long does the counselling process take?</summary>
+            <p>Most first conversations last 20–30 minutes. If you need a detailed comparison or application help, we schedule a follow-up so nothing feels rushed.</p>
+          </details>
         </div>
       </div>
     </section>
 
-    <!-- Contact Section -->
     <section id="contact" class="section bg-dark">
       <div class="container contact-grid">
         <div class="contact-info reveal">
           <span class="section-tag tag-light">Free Counselling</span>
-          <h2>Let's find the right fit for your next degree.</h2>
+          <h2>Let’s find the right fit for your next degree.</h2>
           <p>
-            Share your details and preferred university or programme track. We'll help you compare
+            Share your details and preferred university or programme track. We’ll help you compare
             options clearly without pressure.
           </p>
           <div class="contact-meta">
-            <p><strong>Email:</strong> <a href="mailto:contact@eduvoysindia.com">contact@eduvoysindia.com</a></p>
-            <p><strong>Hours:</strong> Mon – Sat, 10:00 AM – 7:00 PM IST</p>
-            <p><strong>Mode:</strong> Pan-India Online Guidance</p>
+            <div class="meta-row">
+              <span class="meta-label">Email</span>
+              <a href="mailto:contact@eduvoysindia.com">contact@eduvoysindia.com</a>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Hours</span>
+              <span>Mon – Sat, 10:00 AM – 7:00 PM IST</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Mode</span>
+              <span>Pan-India Online Guidance</span>
+            </div>
+          </div>
+          <div class="contact-trust">
+            <span>✓ No spam calls</span>
+            <span>✓ No pressure to enrol</span>
+            <span>✓ Reply within 48 hours</span>
           </div>
         </div>
 
-        <form class="contact-form reveal" style="--delay: 120ms" id="enquiryForm">
+        <form class="contact-form reveal" style="--delay: 120ms" id="enquiryForm" novalidate>
           <h3>Request Free Guidance</h3>
-          <div class="form-group">
-            <label for="name">Full Name</label>
-            <input type="text" id="name" placeholder="Your full name" autocomplete="name" required />
-          </div>
-          <div class="form-group">
-            <label for="mobile">Mobile Number</label>
-            <input type="tel" id="mobile" placeholder="10-digit mobile number" pattern="[6-9][0-9]{9}" title="Enter a 10-digit Indian mobile number starting with 6, 7, 8, or 9" autocomplete="tel" required />
+          <p class="form-sub">We’ll open your email app with a pre-filled message.</p>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" placeholder="Your full name" autocomplete="name" required />
+            </div>
+            <div class="form-group">
+              <label for="mobile">Mobile Number</label>
+              <input type="tel" id="mobile" name="mobile" placeholder="10-digit mobile" pattern="[6-9][0-9]{9}" title="Enter a 10-digit Indian mobile number starting with 6–9" autocomplete="tel" required />
+            </div>
           </div>
           <div class="form-group">
             <label for="email">Email Address</label>
-            <input type="email" id="email" placeholder="you@example.com" autocomplete="email" required />
+            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required />
           </div>
           <div class="form-group">
             <label for="course">Preferred Institution or Track</label>
-            <select id="course" required>
+            <select id="course" name="course" required>
               <option value="" disabled selected>Select an option</option>
               <option value="Amity University Online">Amity University Online</option>
               <option value="Dr. D. Y. Patil Vidyapeeth, Pune">Dr. D. Y. Patil Vidyapeeth, Pune</option>
@@ -352,28 +487,56 @@
               <option value="Study Abroad / DBA">Study Abroad / DBA</option>
             </select>
           </div>
-          <button type="submit" class="btn btn-accent btn-full">Send Enquiry by Email</button>
+          <div class="form-group">
+            <label for="message">Anything else we should know? <span class="optional">(optional)</span></label>
+            <textarea id="message" name="message" rows="3" placeholder="e.g. preferred start date, budget range, current job role"></textarea>
+          </div>
+          <button type="submit" class="btn btn-accent btn-full btn-lg">Send Enquiry by Email</button>
           <p id="formMessage" class="form-msg" role="status" aria-live="polite">Opens your email app with your pre-filled enquiry.</p>
         </form>
       </div>
     </section>
   </main>
 
+  <a href="#contact" class="float-cta" id="floatCta" aria-label="Book free counselling">
+    <span class="float-cta-icon">💬</span>
+    <span class="float-cta-text">Free Counselling</span>
+  </a>
+
   <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
 
   <footer class="footer">
-    <div class="container footer-inner">
+    <div class="container footer-grid">
       <div class="footer-brand">
-        <span class="logo-badge logo-badge-sm">E</span>
-        <p>© <span id="year"></span> Eduvoys India. All rights reserved.</p>
+        <a href="#" class="logo">
+          <span class="logo-badge logo-badge-sm">E</span>
+          <span class="logo-text">Eduvoys <strong>India</strong></span>
+        </a>
+        <p>Honest guidance for online UG, PG, and global degree pathways. Zero advisory fee.</p>
       </div>
-      <div class="footer-links">
+      <div class="footer-col">
+        <h4>Explore</h4>
         <a href="#universities">Focus Universities</a>
-        <a href="#about">About</a>
         <a href="#programs">Programs</a>
+        <a href="#why">Why Us</a>
+        <a href="#process">How It Works</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
         <a href="#faq">FAQs</a>
         <a href="#contact">Contact</a>
+        <a href="mailto:contact@eduvoysindia.com">Email Us</a>
       </div>
+      <div class="footer-col">
+        <h4>Focus Universities</h4>
+        <a href="https://amityonline.com/" target="_blank" rel="noopener">Amity Online</a>
+        <a href="https://www.dypatilonline.com/" target="_blank" rel="noopener">DPU Online</a>
+        <a href="https://lsmt.org.uk/" target="_blank" rel="noopener">LSMT</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year"></span> Eduvoys India. All rights reserved.</p>
+      <p class="footer-note">Programme fees are paid directly to the university. Eduvoys does not charge counselling fees.</p>
     </div>
   </footer>
 

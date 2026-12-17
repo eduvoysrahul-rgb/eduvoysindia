@@ -2,15 +2,24 @@
 const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-// Scroll progress, navbar shadow & back-to-top
+// Announce bar dismiss
+const announceBar = document.getElementById('announceBar');
+const announceClose = document.getElementById('announceClose');
+announceClose?.addEventListener('click', () => {
+  announceBar?.classList.add('hidden');
+});
+
+// Scroll progress, navbar, back-to-top, float CTA
 const navbar = document.getElementById('navbar');
 const scrollProgress = document.getElementById('scrollProgress');
 const backToTop = document.getElementById('backToTop');
+const floatCta = document.getElementById('floatCta');
 
 function onScroll() {
   const y = window.scrollY;
-  navbar?.classList.toggle('scrolled', y > 10);
+  navbar?.classList.toggle('scrolled', y > 8);
   backToTop?.classList.toggle('visible', y > 400);
+  floatCta?.classList.toggle('visible', y > 500);
 
   if (scrollProgress) {
     const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -52,11 +61,50 @@ if ('IntersectionObserver' in window) {
         }
       });
     },
-    { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
+    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
   );
   reveals.forEach((el) => obs.observe(el));
 } else {
   reveals.forEach((el) => el.classList.add('in'));
+}
+
+// Stats counter animation
+const statEls = document.querySelectorAll('.stat-item strong[data-count]');
+let statsAnimated = false;
+
+function animateStats() {
+  if (statsAnimated) return;
+  statsAnimated = true;
+  statEls.forEach((el) => {
+    const target = parseInt(el.getAttribute('data-count') || '0', 10);
+    const duration = 1400;
+    const start = performance.now();
+    const isPercent = el.parentElement?.textContent?.includes('%');
+
+    function tick(now) {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const val = Math.round(eased * target);
+      el.textContent = isPercent ? String(val) : val.toLocaleString('en-IN');
+      if (t < 1) requestAnimationFrame(tick);
+      else el.textContent = isPercent ? String(target) : target.toLocaleString('en-IN');
+    }
+    requestAnimationFrame(tick);
+  });
+}
+
+if ('IntersectionObserver' in window && statEls.length) {
+  const statsObs = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        animateStats();
+        statsObs.disconnect();
+      }
+    },
+    { threshold: 0.3 }
+  );
+  const statsBar = document.querySelector('.stats-bar');
+  if (statsBar) statsObs.observe(statsBar);
 }
 
 // Active nav spy
@@ -68,10 +116,12 @@ if ('IntersectionObserver' in window) {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         const id = entry.target.getAttribute('id');
-        navItems.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${id}`));
+        navItems.forEach((a) =>
+          a.classList.toggle('active', a.getAttribute('href') === `#${id}`)
+        );
       });
     },
-    { rootMargin: '-38% 0px -55% 0px' }
+    { rootMargin: '-35% 0px -55% 0px' }
   );
   sections.forEach((s) => spy.observe(s));
 }
@@ -150,13 +200,9 @@ uniTabs.forEach((tab) => {
     }
     if (uniEnquireBtn) {
       uniEnquireBtn.textContent = item.cta;
-      uniEnquireBtn.addEventListener(
-        'click',
-        () => {
-          if (courseSelect) courseSelect.value = item.selectValue;
-        },
-        { once: true }
-      );
+      uniEnquireBtn.onclick = () => {
+        if (courseSelect) courseSelect.value = item.selectValue;
+      };
     }
     if (uniOfficialLink) uniOfficialLink.href = item.url;
   });
@@ -225,20 +271,50 @@ progTabs.forEach((tab) => {
   });
 });
 
-// Static mailto enquiry handler
+// FAQ: only one open at a time
+document.querySelectorAll('.faq-list details').forEach((detail) => {
+  detail.addEventListener('toggle', () => {
+    if (detail.open) {
+      document.querySelectorAll('.faq-list details').forEach((other) => {
+        if (other !== detail) other.removeAttribute('open');
+      });
+    }
+  });
+});
+
+// Form validation + mailto
 const enquiryForm = document.getElementById('enquiryForm');
 const formMessage = document.getElementById('formMessage');
 
 enquiryForm?.addEventListener('submit', (e) => {
   e.preventDefault();
+
   const name = (document.getElementById('name')?.value ?? '').trim();
   const mobile = (document.getElementById('mobile')?.value ?? '').trim();
   const email = (document.getElementById('email')?.value ?? '').trim();
   const course = document.getElementById('course')?.value ?? '';
+  const message = (document.getElementById('message')?.value ?? '').trim();
+
+  // Basic client validation feedback
+  if (!name || !mobile || !email || !course) {
+    if (formMessage) {
+      formMessage.style.color = '#c0392b';
+      formMessage.textContent = 'Please fill in all required fields.';
+    }
+    return;
+  }
+  if (!/^[6-9]\d{9}$/.test(mobile)) {
+    if (formMessage) {
+      formMessage.style.color = '#c0392b';
+      formMessage.textContent = 'Enter a valid 10-digit Indian mobile number.';
+    }
+    return;
+  }
+
   const subject = encodeURIComponent('Free counselling enquiry — Eduvoys India');
-  const body = encodeURIComponent(
-    `Name: ${name}\nMobile: ${mobile}\nEmail: ${email}\nInterest: ${course}`
-  );
+  let bodyText = `Name: ${name}\nMobile: ${mobile}\nEmail: ${email}\nInterest: ${course}`;
+  if (message) bodyText += `\nMessage: ${message}`;
+  const body = encodeURIComponent(bodyText);
 
   if (formMessage) {
     formMessage.style.color = '#193b96';
